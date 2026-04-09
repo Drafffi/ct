@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Prism | Sneakers & Self-Expression</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: #ffffff;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* === повторяющиеся стили (header/footer) === */
+        .flexbox1 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 15px 20px;
+            align-items: center;
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .logo {
+            font-family: 'Angkor', cursive, 'Times New Roman', serif;
+            font-size: 24px;
+            color: #323232;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .menu1, .menu2, .menu4 {
+            font-family: 'Anek Gujarati', 'Segoe UI', sans-serif;
+            font-size: 16px;
+            color: #323232;
+            padding: 5px 0;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .menu1:hover, .menu2:hover, .menu4:hover {
+            color: #5a5a5a;
+            text-decoration: underline;
+        }
+
+        /* главный блок */
+        .flexbox2 {
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+            align-items: center;
+            gap: 30px;
+            background-color: #EFEFEF;
+        }
+
+        .flexbox2 img {
+            width: 100%;
+            height: auto;
+            max-width: 500px;
+            border-radius: 24px;
+            object-fit: cover;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .flexbox2 img:hover {
+            transform: scale(1.01);
+        }
+
+        .flex {
+            width: 100%;
+            text-align: center;
+        }
+
+        .main1 {
+            padding-left: 0;
+        }
+
+        p {
+            font-family: 'Angkor', cursive, serif;
+            font-size: 32px;
+            color: #323232;
+            padding-right: 0;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        p1 {
+            font-family: 'Anek Gujarati', sans-serif;
+            font-size: 14px;
+            padding-right: 0;
+            line-height: 1.5;
+            color: #2c2c2c;
+            display: inline-block;
+        }
+
+        .main2 {
+            padding-left: 0;
+            padding-top: 30px;
+        }
+
+        /* универсальный стиль кнопок + пульсация */
+        .main2 button, .product2 button {
+            padding: 12px 28px;
+            font-size: 16px;
+            background-color: #323232;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: 'Anek Gujarati', sans-serif;
+            transition: all 0.2s ease-in-out;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .main2 button:hover, .product2 button:hover {
+            background-color: #1f1f1f;
+            transform: scale(1.02);
+            animation: none;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        /* каталог - сетка */
+        .Catalog {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            padding: 30px 20px;
+            background-color: #fefefe;
+        }
+
+        .product {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0e0e0;
+            padding: 22px 18px 18px 18px;
+            border-radius: 28px;
+            background: #ffffff;
+            transition: all 0.25s ease;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+        }
+        .product:hover {
+            border-color: #bdbdbd;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+
+        .product1 {
+            text-align: center;
+        }
+
+        .product1 img {
+            width: 100%;
+            height: auto;
+            max-height: 180px;
+            object-fit: contain;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            transition: transform 0.2s;
+        }
+        .product1 img:hover {
+            transform: scale(1.02);
+        }
+
+        p2 {
+            font-family: 'Angkor', cursive, serif;
+            font-size: 22px;
+            color: #323232;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .product2 {
+            display: flex;
+            justify-content: center;
+            margin-top: 18px;
+        }
+
+        .product2 button {
+            width: 100%;
+            max-width: 200px;
+            padding: 10px 24px;
+            background-color: #323232;
+            border-radius: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        /* анимация пульсации */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(50, 50, 50, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(50, 50, 50, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(50, 50, 50, 0);
+            }
+        }
+
+        /* === адаптивность (планшеты 600px+) === */
+        @media screen and (min-width: 600px) {
+            .flexbox1 {
+                padding: 20px 40px;
+            }
+            .logo {
+                padding-right: 0;
+            }
+            .menu1, .menu2, .menu4 {
+                padding-left: 30px;
+                font-size: 16px;
+            }
+            .flexbox2 {
+                flex-direction: row;
+                padding: 60px 40px;
+                gap: 40px;
+                align-items: center;
+            }
+            .flexbox2 img {
+                width: 45%;
+                max-width: 400px;
+                height: auto;
+            }
+            .flex {
+                width: 55%;
+                text-align: left;
+            }
+            .main1 {
+                padding-left: 0;
+            }
+            p {
+                font-size: 36px;
+                padding-right: 0;
+            }
+            p1 {
+                font-size: 15px;
+                padding-right: 0;
+            }
+            .Catalog {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 40px;
+                gap: 28px;
+            }
+            .product2 button {
+                width: auto;
+                padding: 10px 28px;
+            }
+        }
+
+        /* десктоп 1024px */
+        @media screen and (min-width: 1024px) {
+            .flexbox1 {
+                padding: 25px 80px;
+            }
+            .logo {
+                padding-right: 280px;
+            }
+            .menu1, .menu2, .menu4 {
+                padding-left: 70px;
+                font-size: 18px;
+            }
+            .flexbox2 {
+                padding: 90px 80px;
+                gap: 20px;
+            }
+            .flexbox2 img {
+                width: auto;
+                max-width: 420px;
+                height: 320px;
+                object-fit: cover;
+            }
+            .flex {
+                width: auto;
+                flex: 1;
+            }
+            .main1 {
+                padding-left: 60px;
+            }
+            p {
+                font-size: 44px;
+                padding-right: 120px;
+            }
+            p1 {
+                font-size: 15px;
+                padding-right: 120px;
+                display: block;
+            }
+            .main2 {
+                padding-left: 60px;
+            }
+            .Catalog {
+                grid-template-columns: repeat(3, 1fr);
+                padding: 60px 80px;
+                gap: 32px;
+            }
+            .product1 img {
+                padding-top: 20px;
+                max-height: 190px;
+            }
+            .product2 button {
+                max-width: 180px;
+            }
+        }
+
+        /* широкие экраны 1440px+ */
+        @media screen and (min-width: 1440px) {
+            .flexbox1 {
+                padding: 28px 140px;
+            }
+            .logo {
+                padding-right: 420px;
+            }
+            .menu1, .menu2, .menu4 {
+                padding-left: 100px;
+            }
+            .flexbox2 {
+                padding: 110px 140px;
+                gap: 50px;
+            }
+            .flexbox2 img {
+                height: 360px;
+                width: auto;
+            }
+            .main1 {
+                padding-left: 80px;
+            }
+            p {
+                padding-right: 200px;
+                font-size: 48px;
+            }
+            p1 {
+                padding-right: 200px;
+                font-size: 16px;
+            }
+            .main2 {
+                padding-left: 80px;
+            }
+            .Catalog {
+                padding: 70px 140px;
+                gap: 40px;
+            }
+        }
+
+        /* мелкие штрихи */
+        footer {
+            margin-top: 20px;
+            border-top: 1px solid #ececec;
+            background-color: #fafafa;
+        }
+        footer .flexbox1 {
+            background-color: #fafafa;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+        img {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <section>  
+        <div class="flexbox1">
+            <div class="logo">Prism</div>
+            <div class="menu1">Main</div>
+            <div class="menu2">Catalog</div>
+            <div class="menu4">Contacts</div>
+        </div>
+    </section>
+</header>
+  
+<main>
+    <!-- Hero секция -->
+    <div class="flexbox2">
+        <img src="https://i.pinimg.com/736x/fc/c9/36/fcc9367694a524cf294e2e97f55821c8.jpg" alt="stylish sneakers" height="300" loading="lazy">
+        <div class="flex">
+            <div class="main1">
+                <p>Your perfect step</p>
+                <p1>Sneakers are a way of self-expression. Change your style as often as your mood. We have everything from minimalism to bright colors to make you stand out from the crowd. Your style starts here.</p1>
+            </div>
+            <div class="main2">
+                <button>Choose your mate</button>
+            </div>
+        </div>
+    </div>
+  
+    <!-- Каталог товаров -->
+    <div class="Catalog">
+        <!-- товар 1 -->
+        <div class="product">
+            <div class="product1">
+                <p2>Nike Air Vantage</p2>
+                <img src="https://avatars.mds.yandex.net/get-mpic/16479068/2a0000019931a4e354c871e7361969e9c643/orig" alt="Nike Air Vantage" height="150" loading="lazy">
+                <p1>Advantage over the wind</p1>
+            </div>
+            <div class="product2">
+                <button>Buy</button>
+            </div>
+        </div>
+  
+        <!-- товар 2 -->
+        <div class="product">
+            <div class="product1">
+                <p2>Nike FlexWeave</p2>
+                <img src="https://vzsf.ru/content/images/goods_images_304/ddf62a4a347211c08b0d89bdd61cf1f8.jpg" alt="Nike FlexWeave" height="120" loading="lazy">
+                <p1>Freedom of natural movement</p1>
+            </div>
+            <div class="product2">
+                <button>Buy</button>
+            </div>
+        </div>  
+  
+        <!-- товар 3 -->
+        <div class="product">
+            <div class="product1">
+                <p2>Nike UrbanTread</p2>
+                <img src="https://avatars.mds.yandex.net/get-mpic/12200529/2a0000018d54da667ce756acb19403245d64/orig" alt="Nike UrbanTread" height="110" loading="lazy">
+                <p1>Off-road style SUV</p1>
+            </div>
+            <div class="product2">
+                <button>Buy</button>
+            </div>
+        </div>
+    </div>
+</main>
+  
+<footer>
+    <section>  
+        <div class="flexbox1">
+            <div class="logo">Prism</div>
+            <div class="menu1">Main</div>
+            <div class="menu2">Catalog</div>
+            <div class="menu4">Contacts</div>
+        </div>
+    </section>
+</footer>
+  
+</body>
+</html>
